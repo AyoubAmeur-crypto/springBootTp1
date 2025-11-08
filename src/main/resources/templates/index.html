@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stockage Pharmacie</title>
+</head>
+<body>
+    <h1>Liste des Produits :</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Prix</th>
+                <th>Code Barre</th>
+                <th>Date Expiration</th>
+                <th>Catégorie</th>
+                <th>Fournisseur</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="produit : ${produits}">
+                <td th:text="${produit.id}"></td>
+                <td th:text="${produit.nom}"></td>
+                <td th:text="${produit.description}"></td>
+                <td th:text="${produit.prix}"></td>
+                <td th:text="${produit.codeBarre}"></td>
+                <td th:text="${produit.dateExpiration}"></td>
+                <td th:text="${produit.categorie?.nom}"></td>
+                <td th:text="${produit.fournisseur?.nom}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
